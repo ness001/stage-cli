@@ -48,6 +48,10 @@ Narrow exception: tests for keyboard navigation, focus management, and form beha
 
 Web tests live alongside their modules under `packages/web/src/lib/__tests__/` and use happy-dom (set per-file via the `// @vitest-environment happy-dom` directive). Vitest runs from the workspace root and picks up tests in any package.
 
+### 5. Packed-install smoke test
+
+For packaging or runtime dependency changes, build and pack `packages/cli`, then install that tarball in a temporary project outside the workspace using the Node version under test. Run the installed `stagereview show` against a fixture in a disposable local Git repository with an isolated home. Verify that SQLite opens and applies the bundled migrations, the review loads, and the loopback server serves the bundled page and its assets. A source-level pass or `stagereview --help` alone does not exercise those paths.
+
 ## What to Test
 
 - Business logic with branching, data transformation, or edge cases
