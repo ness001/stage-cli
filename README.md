@@ -27,15 +27,14 @@
 
 ## Install
 
+Install the CLI globally and add the skill to your agent:
+
 ```bash
 npm install -g stagereview
-```
-
-Then add the skill to your agent:
-
-```bash
 npx skills add ReviewStage/stage-cli
 ```
+
+Then invoke `/stage-chapters` from an AI agent in a Git repository. Stage opens the local review UI in your browser.
 
 ### Requirements
 
@@ -45,6 +44,8 @@ npx skills add ReviewStage/stage-cli
 - GitHub CLI (`gh`) installed and authenticated when reviewing GitHub pull requests
 
 Stage runs locally and opens its review UI in your browser. It does not upload your source code.
+
+For developers building from this checkout, install the workspace with `pnpm install`, then run `pnpm build` to build both the web UI and CLI. See [AGENTS.md](AGENTS.md) and [TESTING.md](TESTING.md) for checks.
 
 ## Uninstall
 
